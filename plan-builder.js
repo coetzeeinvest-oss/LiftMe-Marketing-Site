@@ -12,7 +12,7 @@
  * Invoicing R99, Driver navigation R49, Driver transfers and Off Season free, priority support
  * R249 (email support is free, with replies within 48 hours), R100 off for a single vehicle,
  * and children and schools never change the price. Client risk R99 was confirmed fine. Still
- * assumed, not confirmed: the R499 platform price (matches Bakkie), R45 per extra vehicle and
+ * assumed, not confirmed: the R699 platform price (raised from R499 on 2026-12-20, matches Bakkie; Fleet and Depot rose by the same R200), R45 per extra vehicle and
  * the R79 full theme and fonts.
  */
 (() => {
@@ -34,7 +34,7 @@
   /* ---------- Rates ---------- */
 
   const RATES = {
-    platform: 499,            // per month: scheduling, parent portal, notifications, branded subdomain, logo + accent colour
+    platform: 699,            // per month: scheduling, parent portal, notifications, branded subdomain, logo + accent colour
     includedVehicles: 2,
     extraVehicle: 45,         // per vehicle beyond the included ones
     singleVehicleDiscount: 100, // taken off the total when there is exactly one vehicle
@@ -99,9 +99,9 @@
 
   // What the ready-made plans on pricing.html cover, used to say when one of them is cheaper.
   const PLANS = [
-    { name: 'Bakkie', price: 499, maxVehicles: 2, features: [], fullBranding: false, prioritySupport: false, perSchoolInvoicing: false },
-    { name: 'Fleet', price: 1299, maxVehicles: 8, features: ['LiveTracking', 'Invoicing'], fullBranding: true, prioritySupport: false, perSchoolInvoicing: false },
-    { name: 'Depot', price: 2799, maxVehicles: Infinity, features: ['LiveTracking', 'Invoicing'], fullBranding: true, prioritySupport: true, perSchoolInvoicing: true },
+    { name: 'Bakkie', price: 699, maxVehicles: 2, features: [], fullBranding: false, prioritySupport: false, perSchoolInvoicing: false },
+    { name: 'Fleet', price: 1499, maxVehicles: 8, features: ['LiveTracking', 'Invoicing'], fullBranding: true, prioritySupport: false, perSchoolInvoicing: false },
+    { name: 'Depot', price: 2999, maxVehicles: Infinity, features: ['LiveTracking', 'Invoicing'], fullBranding: true, prioritySupport: true, perSchoolInvoicing: true },
   ];
 
   const BRANDING = {
