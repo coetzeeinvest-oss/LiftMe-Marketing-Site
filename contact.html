@@ -27,9 +27,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
+<noscript><style>.reveal,.reveal-stagger>*{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -60,7 +62,7 @@
     </div>
     <div class="nav-actions">
       <a href="index.html#find-portal" class="btn btn-outline nav-secondary">Find my company</a>
-      <a href="mailto:liftme.demo@gmail.com" class="btn btn-amber">Book a demo</a>
+      <a href="contact.html" data-demo="" class="btn btn-amber">Book a demo</a>
       <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <svg class="icon icon-menu"><use href="#icon-menu"></use></svg>
         <svg class="icon icon-close"><use href="#icon-close"></use></svg>
@@ -68,6 +70,8 @@
     </div>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <div class="page-pill"><span class="eyebrow">Contact</span></div>
 
@@ -83,7 +87,7 @@
   <section style="padding-top: 8px;">
     <div class="contact-grid">
       <div class="contact-info-card reveal">
-        <h3>Talk to us directly</h3>
+        <h2>Talk to us directly</h2>
         <p>No ticket queue, no chatbot. Email, call or WhatsApp and you'll reach the people who build and run LiftMe.</p>
 
         <div class="contact-method">
@@ -141,8 +145,8 @@
           </div>
           <div class="form-row">
             <div class="form-field">
-              <label for="cf-email">Email address</label>
-              <input id="cf-email" name="email" type="email" required autocomplete="email">
+              <label for="cf-email">Email address <span class="optional">(optional)</span></label>
+              <input id="cf-email" name="email" type="email" autocomplete="email">
             </div>
           </div>
           <div class="form-row">
@@ -163,8 +167,12 @@
               <textarea id="cf-message" name="message" required placeholder="Tell us about your fleet: number of vehicles, schools you serve, and anything else useful."></textarea>
             </div>
           </div>
-          <button type="submit" class="btn btn-amber" style="width:100%;">Send message</button>
-          <p class="form-note">This opens your email app with the message pre-filled, addressed to liftme.demo@gmail.com.</p>
+          <div class="send-row">
+            <button type="submit" class="btn btn-wa" value="whatsapp">Send on WhatsApp</button>
+            <button type="submit" class="btn btn-outline" value="email">Send by email</button>
+          </div>
+          <p class="form-note">This opens WhatsApp or your email app with the message filled in. This website doesn't store it.</p>
+          <div class="send-status" role="status" hidden></div>
         </form>
       </div>
     </div>
@@ -196,6 +204,8 @@
 
 </div>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div class="footer-inner">
@@ -209,7 +219,7 @@
       </div>
       <div class="foot-cols">
         <div class="foot-col">
-          <h4>Product</h4>
+          <h2>Product</h2>
           <a href="features.html">Features</a>
           <a href="pricing.html">Pricing</a>
           <a href="build-your-own-plan.html">Build your own plan</a>
@@ -221,14 +231,14 @@
           <a href="school-transport-invoice-template.html">Free invoice template</a>
         </div>
         <div class="foot-col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <a href="about.html">About</a>
           <a href="blog.html">Blog</a>
           <a href="faq.html">FAQ</a>
           <a href="https://www.facebook.com/people/LiftMe/61594611315519/" target="_blank" rel="noopener">Facebook</a>
         </div>
         <div class="foot-col">
-          <h4>Get in touch</h4>
+          <h2>Get in touch</h2>
           <a href="contact.html">Contact us</a>
           <a href="mailto:liftme.demo@gmail.com">liftme.demo@gmail.com</a>
           <a href="tel:+27748606814">074 860 6814</a>
@@ -246,6 +256,6 @@
 
 
 <script src="tenants.js"></script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

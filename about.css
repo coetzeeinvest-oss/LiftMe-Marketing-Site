@@ -83,7 +83,6 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
-.ab-glance dl { margin: 0; }
 
 .ab-glance-row {
   display: grid;
@@ -96,7 +95,7 @@
 
 .ab-glance-row .ab-ico { width: 28px; height: 28px; color: var(--amber); }
 
-.ab-glance dt {
+.ab-glance .ab-dt {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -104,7 +103,7 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
-.ab-glance dd {
+.ab-glance .ab-dd {
   margin: 2px 0 0;
   font-family: var(--font-display);
   font-size: 1.15rem;

@@ -27,9 +27,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
+<noscript><style>.reveal,.reveal-stagger>*{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -61,7 +63,7 @@
     </div>
     <div class="nav-actions">
       <a href="index.html#find-portal" class="btn btn-outline nav-secondary">Find my company</a>
-      <a href="mailto:liftme.demo@gmail.com" class="btn btn-amber">Book a demo</a>
+      <a href="contact.html" data-demo="" class="btn btn-amber">Book a demo</a>
       <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <svg class="icon icon-menu"><use href="#icon-menu"></use></svg>
         <svg class="icon icon-close"><use href="#icon-close"></use></svg>
@@ -69,6 +71,8 @@
     </div>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <div class="page-pill"><span class="eyebrow">Pricing</span></div>
 
@@ -91,8 +95,15 @@
       <span class="billing-label" data-billing="annual">Annual <span class="save-badge">2 months free</span></span>
     </div>
 
+    <div class="plan-finder">
+      <label for="plan-vehicles">How many vehicles do you run? <output id="plan-count" for="plan-vehicles">4</output></label>
+      <input type="range" id="plan-vehicles" min="1" max="20" value="4">
+      <p id="plan-result">Bakkie covers up to 2 vehicles, Fleet up to 8, and Depot has no limit.</p>
+    </div>
+
+    <h2 class="visually-hidden">Plans</h2>
     <div class="pricing-grid reveal-stagger">
-      <div class="price-card">
+      <div class="price-card" data-plan-max="2">
         <h3>Bakkie</h3>
         <p class="for">One or two vehicles, one owner-driver doing it all.</p>
         <div class="price-line">
@@ -105,9 +116,9 @@
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Parent portal &amp; notifications</li>
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Logo + accent colour branding</li>
         </ul>
-        <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20Bakkie%20plan" class="btn btn-ghost">Get started</a>
+        <a href="contact.html" data-demo="Bakkie plan" class="btn btn-ghost">Get started</a>
       </div>
-      <div class="price-card featured">
+      <div class="price-card featured" data-plan-max="8">
         <span class="price-card-tag">Most chosen</span>
         <h3>Fleet</h3>
         <p class="for">A handful of drivers, real routes, live tracking.</p>
@@ -121,9 +132,9 @@
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Optimised route stops</li>
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Full theme &amp; font branding</li>
         </ul>
-        <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20Fleet%20plan" class="btn btn-amber">Get started</a>
+        <a href="contact.html" data-demo="Fleet plan" class="btn btn-amber">Get started</a>
       </div>
-      <div class="price-card">
+      <div class="price-card" data-plan-max="9999">
         <h3>Depot</h3>
         <p class="for">Multiple branches or schools, full invoicing.</p>
         <div class="price-line">
@@ -136,7 +147,7 @@
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Per-school pricing tiers</li>
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Priority support</li>
         </ul>
-        <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20Depot%20plan" class="btn btn-ghost">Get started</a>
+        <a href="contact.html" data-demo="Depot plan" class="btn btn-ghost">Get started</a>
       </div>
     </div>
     <p class="hero-note" style="justify-content:center; margin-top: 22px;">No setup fee, on every plan</p>
@@ -167,24 +178,24 @@
 
       <div class="compare-panel" data-plan="bakkie" hidden>
         <div class="compare-panel-group">
-          <h4>Fleet</h4>
+          <h3>Fleet</h3>
           <div class="compare-panel-row"><span>Vehicles</span><span>Up to 2</span></div>
           <div class="compare-panel-row"><span>Scheduling &amp; dispatch</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Live GPS tracking</span><span class="dash"><svg class="icon-duo icon-no" aria-label="Not included"><use href="#ph-x-circle"></use></svg></span></div>
           <div class="compare-panel-row"><span>Optimised route stops</span><span class="dash"><svg class="icon-duo icon-no" aria-label="Not included"><use href="#ph-x-circle"></use></svg></span></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Parents &amp; notifications</h4>
+          <h3>Parents &amp; notifications</h3>
           <div class="compare-panel-row"><span>Parent portal</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Automatic notifications</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Branding</h4>
+          <h3>Branding</h3>
           <div class="compare-panel-row"><span>Branded subdomain</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Branding level</span><span>Logo + accent colour</span></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Billing</h4>
+          <h3>Billing</h3>
           <div class="compare-panel-row"><span>Client invoicing &amp; VAT</span><span class="dash"><svg class="icon-duo icon-no" aria-label="Not included"><use href="#ph-x-circle"></use></svg></span></div>
           <div class="compare-panel-row"><span>Support</span><span>Email</span></div>
         </div>
@@ -192,24 +203,24 @@
 
       <div class="compare-panel" data-plan="fleet">
         <div class="compare-panel-group">
-          <h4>Fleet</h4>
+          <h3>Fleet</h3>
           <div class="compare-panel-row"><span>Vehicles</span><span>Up to 8</span></div>
           <div class="compare-panel-row"><span>Scheduling &amp; dispatch</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Live GPS tracking</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Optimised route stops</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Parents &amp; notifications</h4>
+          <h3>Parents &amp; notifications</h3>
           <div class="compare-panel-row"><span>Parent portal</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Automatic notifications</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Branding</h4>
+          <h3>Branding</h3>
           <div class="compare-panel-row"><span>Branded subdomain</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Branding level</span><span>Full theme &amp; fonts</span></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Billing</h4>
+          <h3>Billing</h3>
           <div class="compare-panel-row"><span>Client invoicing &amp; VAT</span><span>Basic</span></div>
           <div class="compare-panel-row"><span>Support</span><span>Email</span></div>
         </div>
@@ -217,24 +228,24 @@
 
       <div class="compare-panel" data-plan="depot" hidden>
         <div class="compare-panel-group">
-          <h4>Fleet</h4>
+          <h3>Fleet</h3>
           <div class="compare-panel-row"><span>Vehicles</span><span>Unlimited</span></div>
           <div class="compare-panel-row"><span>Scheduling &amp; dispatch</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Live GPS tracking</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Optimised route stops</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Parents &amp; notifications</h4>
+          <h3>Parents &amp; notifications</h3>
           <div class="compare-panel-row"><span>Parent portal</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Automatic notifications</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Branding</h4>
+          <h3>Branding</h3>
           <div class="compare-panel-row"><span>Branded subdomain</span><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg></div>
           <div class="compare-panel-row"><span>Branding level</span><span>Full theme &amp; fonts</span></div>
         </div>
         <div class="compare-panel-group">
-          <h4>Billing</h4>
+          <h3>Billing</h3>
           <div class="compare-panel-row"><span>Client invoicing &amp; VAT</span><span>Full, per-school tiers</span></div>
           <div class="compare-panel-row"><span>Support</span><span>Priority</span></div>
         </div>
@@ -367,7 +378,7 @@
           <h2>Ready to see it running on your own subdomain?</h2>
           <p style="margin-left:auto; margin-right:auto;">Book a demo and we'll have your routes, branding and drivers live within days.</p>
           <div class="hero-ctas" style="justify-content: center; margin-top: 20px;">
-            <a href="mailto:liftme.demo@gmail.com" class="btn btn-amber">Book a demo</a>
+            <a href="contact.html" data-demo="" class="btn btn-amber">Book a demo</a>
             <a href="faq.html" class="btn btn-outline">Read the FAQ</a>
           </div>
         </div>
@@ -376,6 +387,8 @@
   </section>
 
 </div>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -390,7 +403,7 @@
       </div>
       <div class="foot-cols">
         <div class="foot-col">
-          <h4>Product</h4>
+          <h2>Product</h2>
           <a href="features.html">Features</a>
           <a href="pricing.html">Pricing</a>
           <a href="build-your-own-plan.html">Build your own plan</a>
@@ -402,14 +415,14 @@
           <a href="school-transport-invoice-template.html">Free invoice template</a>
         </div>
         <div class="foot-col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <a href="about.html">About</a>
           <a href="blog.html">Blog</a>
           <a href="faq.html">FAQ</a>
           <a href="https://www.facebook.com/people/LiftMe/61594611315519/" target="_blank" rel="noopener">Facebook</a>
         </div>
         <div class="foot-col">
-          <h4>Get in touch</h4>
+          <h2>Get in touch</h2>
           <a href="contact.html">Contact us</a>
           <a href="mailto:liftme.demo@gmail.com">liftme.demo@gmail.com</a>
           <a href="tel:+27748606814">074 860 6814</a>
@@ -431,6 +444,6 @@
 </div>
 
 <script src="tenants.js"></script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

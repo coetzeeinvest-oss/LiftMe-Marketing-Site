@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -210,8 +210,10 @@
   ]
 }
 </script>
+<noscript><style>.reveal,.reveal-stagger>*{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -247,7 +249,7 @@
   <div class="announce-inner">
     <span class="announce-tag">2027 school year</span>
     <span>Get your routes, drivers and parents set up before term starts.</span>
-    <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20setup%20for%20the%202027%20school%20year">Book a demo →</a>
+    <a href="contact.html" data-demo="Setup for the 2027 school year">Book a demo →</a>
   </div>
 </div>
 
@@ -269,7 +271,7 @@
     </div>
     <div class="nav-actions">
       <a href="#find-portal" class="btn btn-outline nav-secondary">Find my company</a>
-      <a href="mailto:liftme.demo@gmail.com" class="btn btn-amber">Book a demo</a>
+      <a href="contact.html" data-demo="" class="btn btn-amber">Book a demo</a>
       <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <svg class="icon icon-menu"><use href="#icon-menu"></use></svg>
         <svg class="icon icon-close"><use href="#icon-close"></use></svg>
@@ -277,6 +279,8 @@
     </div>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <div class="page-pill"><span class="eyebrow">Home</span></div>
 
@@ -319,12 +323,12 @@
           <span></span><span></span><span></span>
           <div class="browser-url">yourcompany.liftme.co.za</div>
         </div>
-        <img src="media/screenshots/dashboard-desktop.webp?v=3" alt="LiftMe dashboard showing today&#x27;s runs with driver progress, the day&#x27;s schedule and notes" width="2880" height="1800" loading="eager">
+        <img src="media/screenshots/dashboard-desktop.webp?v=3" srcset="media/screenshots/dashboard-desktop-960.webp 960w, media/screenshots/dashboard-desktop-1600.webp 1600w, media/screenshots/dashboard-desktop.webp?v=3 2880w" sizes="(min-width: 861px) 980px, 100vw" alt="LiftMe dashboard showing today&#x27;s runs with driver progress, the day&#x27;s schedule and notes" width="2880" height="1800" loading="eager" fetchpriority="high">
       </div>
       <div class="phone-frame hero-shot-phone">
         <div class="phone-notch"></div>
         <div class="phone-screen">
-          <img src="media/screenshots/live-tracking-phone.webp?v=3" alt="LiftMe live tracking screen on a parent's phone, showing the school vehicle on a map" loading="eager">
+          <img src="media/screenshots/live-tracking-phone.webp?v=3" srcset="media/screenshots/live-tracking-phone-480.webp 480w, media/screenshots/live-tracking-phone.webp?v=3 780w" sizes="250px" alt="LiftMe live tracking screen on a parent's phone, showing the school vehicle on a map" loading="eager" width="780" height="1688">
         </div>
       </div>
       <div class="float-chip chip-1">
@@ -347,6 +351,57 @@
       <li><svg class="icon-duo"><use href="#ph-palette"></use></svg>Your brand, your subdomain</li>
     </ul>
   </div>
+
+  <section id="one-run">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">See how it works</div>
+      <h2>Follow one morning run</h2>
+      <p>The driver logs it once from the road. The parent and the office see it straight away.</p>
+    </div>
+    <div class="run-demo" id="run-demo">
+      <div class="run-map">
+        <svg viewBox="0 0 640 420" role="img" aria-label="Illustrated map of a school run with two pickups and one school">
+          <g fill="#C5EFD3"><rect x="236" y="256" width="100" height="70" rx="14"/><rect x="392" y="20" width="96" height="66" rx="14"/></g>
+          <g fill="#E3F2FF"><rect x="94" y="136" width="92" height="70" rx="12"/><rect x="236" y="136" width="100" height="70" rx="12"/><rect x="94" y="256" width="92" height="70" rx="12"/><rect x="386" y="136" width="108" height="70" rx="12"/><rect x="386" y="256" width="108" height="70" rx="12"/><rect x="236" y="20" width="100" height="66" rx="12"/><rect x="94" y="20" width="92" height="66" rx="12"/><rect x="546" y="136" width="94" height="70" rx="12"/><rect x="546" y="256" width="94" height="70" rx="12"/></g>
+          <g stroke="#fff" stroke-width="26" fill="none"><path d="M0 110H640M0 230H640M0 350H640M70 0V420M210 0V420M360 0V420M520 0V420"/></g>
+          <path d="M70 350H188Q210 350 210 328V252Q210 230 232 230H338Q360 230 360 208V132Q360 110 382 110H556" fill="none" stroke="#023EBA" stroke-opacity=".28" stroke-width="8" stroke-linecap="round"/>
+          <path id="run-route" d="M70 350H188Q210 350 210 328V252Q210 230 232 230H338Q360 230 360 208V132Q360 110 382 110H556" fill="none" stroke="#023EBA" stroke-width="8" stroke-linecap="round"/>
+          <g font-family="Figtree, system-ui, sans-serif" font-size="17" font-weight="600" fill="#0E1A3A">
+            <circle cx="210" cy="290" r="11" fill="#fff" stroke="#023EBA" stroke-width="5"/><rect x="232" y="274" width="76" height="32" rx="16" fill="#fff"/><text x="270" y="296" text-anchor="middle">Thandi</text>
+            <circle cx="360" cy="170" r="11" fill="#fff" stroke="#023EBA" stroke-width="5"/><rect x="382" y="154" width="68" height="32" rx="16" fill="#fff"/><text x="416" y="176" text-anchor="middle">Sipho</text>
+            <circle cx="556" cy="110" r="13" fill="#FBB02D" stroke="#03045E" stroke-width="5"/><rect x="518" y="52" width="76" height="32" rx="16" fill="#03045E"/><text x="556" y="74" text-anchor="middle" fill="#fff">School</text>
+          </g>
+          <g id="run-bus" transform="translate(556 110)">
+            <ellipse cx="0" cy="17" rx="34" ry="5" fill="#03045E" opacity=".18"/>
+            <g transform="translate(-36 -17) scale(1.2)"><path fill="#FBB02D" d="M3 5Q3 2 6 2H40Q43 2 45 4L52 11 57 12.5Q59 13 59 16V21Q59 23 57 23H4Q2 23 2 21V6Z"/><path fill="#03045E" d="M6 5H14V11H6ZM17 5H25V11H17ZM28 5H36V11H28ZM39 5H42L48 11H39Z"/><path d="M2 16H59" stroke="#03045E" stroke-width="2.4" stroke-dasharray="6 2"/><g fill="#03045E"><circle cx="14" cy="23" r="5"/><circle cx="46" cy="23" r="5"/></g><g fill="#FFF1D6"><circle cx="14" cy="23" r="2"/><circle cx="46" cy="23" r="2"/></g></g>
+          </g>
+        </svg>
+        <div class="run-clock" id="run-clock">07:12</div>
+      </div>
+      <div class="run-panels">
+        <div class="run-panel">
+          <h3>What Thandi's parent sees</h3>
+          <ol class="run-feed" id="run-feed">
+            <li class="done"><span>Trip scheduled</span><time>06:40</time></li>
+            <li class="done"><span>Driver is on the way</span><time>06:42</time></li>
+            <li class="done"><span>Picked up</span><time>06:51</time></li>
+            <li class="done"><span>Dropped off at school</span><time>07:10</time></li>
+          </ol>
+        </div>
+        <div class="run-panel">
+          <h3>What the office sees</h3>
+          <div class="run-row"><span>Thandi</span><span class="run-tag" data-run="thandi" data-s="3">Dropped off</span></div>
+          <div class="run-row"><span>Sipho</span><span class="run-tag" data-run="sipho" data-s="3">Dropped off</span></div>
+          <div class="run-row"><span>Completed trips, ready to invoice</span><strong data-run="trips">2</strong></div>
+        </div>
+      </div>
+      <div class="run-controls" id="run-controls" hidden>
+        <button type="button" class="btn btn-dark" id="run-play">Play</button>
+        <input type="range" id="run-range" min="0" max="1000" value="0" aria-label="Move through the morning run">
+      </div>
+    </div>
+    <p class="run-note">An illustration with made-up names. Live map tracking is on the Fleet and Depot plans.</p>
+  </section>
 
   <section id="about-run">
     <div class="split">
@@ -396,7 +451,7 @@
           <div class="phone-frame">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-              <img src="media/screenshots/live-tracking-phone.webp?v=3" alt="Live tracking map in the LiftMe parent portal" loading="lazy">
+              <img src="media/screenshots/live-tracking-phone.webp?v=3" srcset="media/screenshots/live-tracking-phone-480.webp 480w, media/screenshots/live-tracking-phone.webp?v=3 780w" sizes="250px" alt="Live tracking map in the LiftMe parent portal" loading="lazy" width="780" height="1688">
             </div>
           </div>
           <div class="float-chip chip-a">
@@ -416,7 +471,7 @@
         <div class="core-visual tone-amber">
           <div class="browser shot-desktop">
             <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">yourcompany.liftme.co.za</div></div>
-            <img src="media/screenshots/dashboard-desktop.webp?v=3" alt="LiftMe dashboard showing today&#x27;s runs with driver progress, the day&#x27;s schedule and notes" width="2880" height="1800" loading="lazy">
+            <img src="media/screenshots/dashboard-desktop.webp?v=3" srcset="media/screenshots/dashboard-desktop-960.webp 960w, media/screenshots/dashboard-desktop-1600.webp 1600w, media/screenshots/dashboard-desktop.webp?v=3 2880w" sizes="(min-width: 861px) 980px, 100vw" alt="LiftMe dashboard showing today&#x27;s runs with driver progress, the day&#x27;s schedule and notes" width="2880" height="1800" loading="lazy">
           </div>
         </div>
         <div class="core-body">
@@ -432,7 +487,7 @@
           <div class="phone-frame">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-              <img src="media/screenshots/scheduling-dispatch-phone.webp?v=3" alt="LiftMe driver app showing today's optimised route stop order" loading="lazy">
+              <img src="media/screenshots/scheduling-dispatch-phone.webp?v=3" srcset="media/screenshots/scheduling-dispatch-phone-480.webp 480w, media/screenshots/scheduling-dispatch-phone.webp?v=3 780w" sizes="250px" alt="LiftMe driver app showing today's optimised route stop order" loading="lazy" width="780" height="1688">
             </div>
           </div>
           <div class="float-chip chip-b">
@@ -498,7 +553,7 @@
           <div class="phone-frame">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-              <img src="media/screenshots/live-tracking-phone.webp?v=3" alt="LiftMe school transport app on a parent's phone, showing the school vehicle on a live map" loading="lazy">
+              <img src="media/screenshots/live-tracking-phone.webp?v=3" srcset="media/screenshots/live-tracking-phone-480.webp 480w, media/screenshots/live-tracking-phone.webp?v=3 780w" sizes="250px" alt="LiftMe school transport app on a parent's phone, showing the school vehicle on a live map" loading="lazy" width="780" height="1688">
             </div>
           </div>
         </div>
@@ -513,7 +568,7 @@
         <div class="core-visual tone-amber">
           <div class="browser shot-desktop">
             <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">sunrise.liftme.co.za</div></div>
-            <img src="media/screenshots/branding-desktop.webp?v=3" alt="Dashboard for Sunrise School Runs, an example operator, in its own green and orange branding with its own logo" width="2880" height="1800" loading="lazy">
+            <img src="media/screenshots/branding-desktop.webp?v=3" srcset="media/screenshots/branding-desktop-960.webp 960w, media/screenshots/branding-desktop-1600.webp 1600w, media/screenshots/branding-desktop.webp?v=3 2880w" sizes="(min-width: 861px) 980px, 100vw" alt="Dashboard for Sunrise School Runs, an example operator, in its own green and orange branding with its own logo" width="2880" height="1800" loading="lazy">
           </div>
         </div>
         <div class="core-body">
@@ -530,8 +585,8 @@
     <div class="demo-panel">
       <div class="split">
         <div class="split-copy reveal">
-          <div class="section-eyebrow">60-second demo</div>
-          <h2>Dispatch to drop-off, start to finish.</h2>
+          <div class="section-eyebrow">Quick demo</div>
+          <h2>Dispatch to <span class="nowrap">drop-off</span>, start to finish.</h2>
           <p>This is the actual product, not a script: a real route running from a driver's phone to a parent's notification.</p>
           <ol class="demo-steps">
             <li><span class="demo-step-num">1</span><div><strong>Dispatch</strong><span>The day's routes and drivers, ready before the first pickup.</span></div></li>
@@ -539,7 +594,7 @@
             <li><span class="demo-step-num">3</span><div><strong>Bill</strong><span>Completed trips roll straight into the month's invoices.</span></div></li>
           </ol>
           <div class="hero-ctas">
-            <a href="mailto:liftme.demo@gmail.com" class="btn btn-amber">Book a demo</a>
+            <a href="contact.html" data-demo="" class="btn btn-amber">Book a demo</a>
             <a href="media.html" class="btn btn-outline">More videos</a>
           </div>
         </div>
@@ -547,7 +602,7 @@
           <div class="mock">
             <div class="mock-chrome"><span></span><span></span><span></span></div>
             <div class="mock-body video-body">
-              <video controls preload="none" playsinline poster="media/videos/posters/liftme-in-60-seconds.webp" src="media/videos/liftme-in-60-seconds.mov"></video>
+              <video controls preload="none" playsinline poster="media/videos/posters/liftme-in-60-seconds.webp" src="media/videos/liftme-in-60-seconds-720.mp4"></video>
             </div>
           </div>
         </div>
@@ -573,7 +628,7 @@
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Parent portal &amp; notifications</li>
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Logo + accent colour branding</li>
         </ul>
-        <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20Bakkie%20plan" class="btn btn-ghost">Get started with Bakkie</a>
+        <a href="contact.html" data-demo="Bakkie plan" class="btn btn-ghost">Get started with Bakkie</a>
       </div>
       <div class="price-card featured">
         <span class="price-card-tag">Most chosen</span>
@@ -587,7 +642,7 @@
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Optimised route stops</li>
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Full theme &amp; font branding</li>
         </ul>
-        <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20Fleet%20plan" class="btn btn-amber">Get started with Fleet</a>
+        <a href="contact.html" data-demo="Fleet plan" class="btn btn-amber">Get started with Fleet</a>
       </div>
       <div class="price-card">
         <span class="price-stage">Scaling up</span>
@@ -600,7 +655,7 @@
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Per-school pricing tiers</li>
           <li><svg class="icon-duo icon-check"><use href="#ph-check-circle"></use></svg>Priority support</li>
         </ul>
-        <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20Depot%20plan" class="btn btn-ghost">Get started with Depot</a>
+        <a href="contact.html" data-demo="Depot plan" class="btn btn-ghost">Get started with Depot</a>
       </div>
     </div>
     <div class="section-foot" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px;">
@@ -703,11 +758,12 @@
         <div class="blog-card-top has-photo" style="background-image: url('media/blog-banners/schoolTransportBanner.jpg');"><svg class="icon-duo"><use href="#ph-shield-check"></use></svg></div>
         <div class="blog-card-body">
           <span class="blog-tag">Parents</span>
-          <h3>How to find a school transport company the right way in 2026</h3>
+          <h3>How to find a school transport company the right way in 2027</h3>
           <span class="blog-meta">7 min read</span>
         </div>
       </a>
     </div>
+    <div class="section-foot" style="display:flex; justify-content:center;"><a href="blog.html" class="text-link">See all guides <svg class="icon-duo" style="width:16px;height:16px;"><use href="#ph-arrow-right"></use></svg></a></div>
   </section>
 
   <section id="free-invoice-tool">
@@ -806,7 +862,7 @@
       <h2>Ready to run your school transport business properly?</h2>
       <p>Less admin for you, peace of mind for parents, and a business that looks as professional as it runs.</p>
       <div class="hero-ctas">
-        <a href="mailto:liftme.demo@gmail.com" class="btn btn-dark btn-lg">Book a demo</a>
+        <a href="contact.html" data-demo="" class="btn btn-dark btn-lg">Book a demo</a>
         <a href="pricing.html" class="btn btn-outline btn-lg">See pricing</a>
       </div>
       <p class="hero-fineprint">Month-to-month billing · no setup fee · live in days</p>
@@ -814,6 +870,8 @@
   </section>
 
 </div>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -828,7 +886,7 @@
       </div>
       <div class="foot-cols">
         <div class="foot-col">
-          <h4>Product</h4>
+          <h2>Product</h2>
           <a href="features.html">Features</a>
           <a href="pricing.html">Pricing</a>
           <a href="build-your-own-plan.html">Build your own plan</a>
@@ -840,7 +898,7 @@
           <a href="school-transport-invoice-template.html">Free invoice template</a>
         </div>
         <div class="foot-col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <a href="about.html">About</a>
           <a href="blog.html">Blog</a>
           <a href="faq.html">FAQ</a>
@@ -848,7 +906,7 @@
           <a href="https://www.linkedin.com/in/liamsteyncoetzee/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="foot-col">
-          <h4>Get in touch</h4>
+          <h2>Get in touch</h2>
           <a href="contact.html">Contact us</a>
           <a href="mailto:liftme.demo@gmail.com">liftme.demo@gmail.com</a>
           <a href="tel:+27748606814">074 860 6814</a>
@@ -870,6 +928,6 @@
 </div>
 
 <script src="tenants.js"></script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

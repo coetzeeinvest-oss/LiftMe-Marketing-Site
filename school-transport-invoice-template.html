@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 <link rel="stylesheet" href="invoice-tool.css?v=4">
 <script type="application/ld+json">
 {
@@ -314,8 +314,10 @@
   ]
 }
 </script>
+<noscript><style>.reveal,.reveal-stagger>*{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -359,7 +361,7 @@
     </div>
     <div class="nav-actions">
       <a href="index.html#find-portal" class="btn btn-outline nav-secondary">Find my company</a>
-      <a href="mailto:liftme.demo@gmail.com" class="btn btn-amber">Book a demo</a>
+      <a href="contact.html" data-demo="" class="btn btn-amber">Book a demo</a>
       <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <svg class="icon icon-menu"><use href="#icon-menu"></use></svg>
         <svg class="icon icon-close"><use href="#icon-close"></use></svg>
@@ -367,6 +369,8 @@
     </div>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <div class="page-pill"><span class="eyebrow">Free invoice tool</span></div>
 
@@ -911,7 +915,7 @@
         <p>This template is a good fit when you are starting out or only bill a handful of families. Once you are typing a dozen invoices every month, it is worth letting software do it.</p>
         <p>LiftMe is scholar transport software for South African operators. On the Fleet and Depot plans it creates client invoices straight from completed trips, with distance-based pricing tiers per school. It also gives parents and drivers a <a href="school-transport-app.html" style="color: var(--navy); font-weight: 700;">school transport app</a> that needs no download, and gives your business its own <a href="scholar-transport-website.html" style="color: var(--navy); font-weight: 700;">scholar transport website</a>.</p>
         <div class="hero-ctas">
-          <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20invoicing%20demo" class="btn btn-amber">Book a demo</a>
+          <a href="contact.html" data-demo="Invoicing" class="btn btn-amber">Book a demo</a>
           <a href="features.html" class="btn btn-outline">See invoicing in LiftMe</a>
         </div>
       </div>
@@ -1036,7 +1040,7 @@
       <h2>Tired of typing invoices every month?</h2>
       <p>LiftMe turns completed trips into invoices on the Fleet and Depot plans, and gives parents their own app to follow the school run.</p>
       <div class="hero-ctas">
-        <a href="mailto:liftme.demo@gmail.com?subject=LiftMe%20demo" class="btn btn-dark btn-lg">Book a demo</a>
+        <a href="contact.html" data-demo="" class="btn btn-dark btn-lg">Book a demo</a>
         <a href="pricing.html" class="btn btn-outline btn-lg">See pricing</a>
       </div>
       <p class="hero-fineprint">Month-to-month billing · no setup fee · live in days</p>
@@ -1044,6 +1048,8 @@
   </section>
 
 </div>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -1058,7 +1064,7 @@
       </div>
       <div class="foot-cols">
         <div class="foot-col">
-          <h4>Product</h4>
+          <h2>Product</h2>
           <a href="features.html">Features</a>
           <a href="pricing.html">Pricing</a>
           <a href="build-your-own-plan.html">Build your own plan</a>
@@ -1070,14 +1076,14 @@
           <a href="school-transport-invoice-template.html">Free invoice template</a>
         </div>
         <div class="foot-col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <a href="about.html">About</a>
           <a href="blog.html">Blog</a>
           <a href="faq.html">FAQ</a>
           <a href="https://www.facebook.com/people/LiftMe/61594611315519/" target="_blank" rel="noopener">Facebook</a>
         </div>
         <div class="foot-col">
-          <h4>Get in touch</h4>
+          <h2>Get in touch</h2>
           <a href="contact.html">Contact us</a>
           <a href="mailto:liftme.demo@gmail.com">liftme.demo@gmail.com</a>
           <a href="tel:+27748606814">074 860 6814</a>
@@ -1100,6 +1106,6 @@
 
 <script src="invoice-pdf.js?v=1"></script>
 <script src="invoice-tool.js?v=3"></script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

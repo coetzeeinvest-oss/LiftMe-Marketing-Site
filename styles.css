@@ -19,7 +19,7 @@
   --text: #0E1A3A;
   --text-2: #2C3858;
   --text-3: #57617C;
-  --text-4: #8A90A3;
+  --text-4: #666D83;
 
   /* Pastel tiles behind product shots and icons */
   --tone-amber: #FFE3A6;
@@ -179,6 +179,7 @@ nav.topbar {
 
 .wordmark-mark {
   grid-row: span 2;
+  max-width: none;
   width: 32px;
   height: 32px;
 }
@@ -430,12 +431,10 @@ nav.topbar {
 }
 
 
-/* Page-title pill: sticks below the top nav for the whole page, the same
-   way the nav itself stays put while the page scrolls underneath it. */
+/* Page-title pill: sits at the top of the page. It used to stick below the nav,
+   where it covered headings and buttons; the small combi on .road now makes the
+   trip down the page instead. */
 .page-pill {
-  position: sticky;
-  top: 80px;
-  z-index: 25;
   display: flex;
   justify-content: center;
   padding: 14px clamp(16px, 4vw, 48px) 0;
@@ -2102,7 +2101,7 @@ section { padding: clamp(48px, 7vw, 88px) 0; }
 
   .compare-panel-group + .compare-panel-group { border-top: 1px solid var(--border); }
 
-  .compare-panel-group h4 {
+  .compare-panel-group h3 {
     margin: 0;
     padding: 12px 18px;
     font-weight: 600;
@@ -2124,7 +2123,7 @@ section { padding: clamp(48px, 7vw, 88px) 0; }
     border-top: 1px solid var(--border);
   }
 
-  .compare-panel-group h4 + .compare-panel-row { border-top: none; }
+  .compare-panel-group h3 + .compare-panel-row { border-top: none; }
 
   .compare-panel-row .icon-check { width: 15px; height: 15px; flex-shrink: 0; margin-top: 0; }
   .compare-panel-row .dash { color: var(--text-4); }
@@ -2218,8 +2217,11 @@ section { padding: clamp(48px, 7vw, 88px) 0; }
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s var(--ease);
+  visibility: hidden;
+  transition: max-height 0.3s var(--ease), visibility 0.3s;
 }
+
+.faq-item.open .faq-answer { visibility: visible; }
 
 .faq-answer-inner {
   padding: 0 22px 22px;
@@ -2340,7 +2342,7 @@ section { padding: clamp(48px, 7vw, 88px) 0; }
   padding: clamp(26px, 4vw, 36px);
 }
 
-.contact-info-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 8px; }
+.contact-info-card h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 8px; }
 .contact-info-card > p { color: var(--text-2); font-size: 15px; margin: 0 0 22px; }
 
 .contact-method {
@@ -2748,7 +2750,7 @@ footer .foot-desc {
   flex-wrap: wrap;
 }
 
-.foot-col h4 {
+.foot-col h2 {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.07em;
@@ -3000,3 +3002,316 @@ footer .foot-desc {
 }
 
 .custom-plan p { margin: 0; font-size: 15.5px; color: var(--text-2); }
+
+/* ---------- Skip link + focus ---------- */
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 60;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--navy-700);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 12px; }
+
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.announce :focus-visible,
+.run-map :focus-visible { outline-color: var(--amber); }
+.cta-pill input:focus-visible,
+.form-field :focus-visible,
+.finder-search input:focus-visible { outline: none; }
+main:focus { outline: none; }
+
+/* ---------- Road along the header: a small combi drives it as you scroll ---------- */
+
+.road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+}
+
+.road-line {
+  position: absolute;
+  inset: 0;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.road-bus { position: absolute; left: 0; bottom: 1px; width: 26px; height: 12px; }
+.road-bus svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Demo dialog ---------- */
+
+.demo-dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(22px, 5vw, 34px);
+  border: 0;
+  border-radius: 26px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 40px 90px -30px rgba(3, 4, 94, 0.55);
+  overflow-y: auto;
+}
+
+.demo-dialog::backdrop { background: rgba(3, 4, 94, 0.5); }
+.demo-dialog[open] { animation: demo-in 0.32s var(--ease); }
+
+@keyframes demo-in {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+.demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+
+.demo-head h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.demo-intro { margin: 0 0 20px; color: var(--text-3); }
+
+.demo-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--border-dark);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.demo-close svg { width: 20px; height: 20px; }
+
+.optional { font-weight: 400; color: var(--text-4); }
+
+.send-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 4px; }
+.send-row .btn { width: 100%; padding: 14px 18px; }
+.btn-wa { background: #25D366; color: var(--text); }
+.btn-wa:hover { background: #1FBF5B; }
+
+@media (min-width: 560px) {
+  .send-row { grid-template-columns: 1.25fr 1fr; }
+}
+
+.send-status {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--tone-mint);
+  font-size: 15px;
+}
+
+.send-status[hidden] { display: none; }
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--navy-700);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Follow one morning run (homepage) ---------- */
+
+.run-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.run-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--tone-sky);
+}
+
+.run-map > svg { display: block; width: 100%; height: auto; }
+
+.run-clock {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--navy-700);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
+.run-panel { padding: 18px 20px; border-radius: 18px; background: var(--surface-2); }
+
+.run-panel h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.run-feed { list-style: none; margin: 0; padding: 0; }
+
+.run-feed li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0 6px 24px;
+  color: var(--text-4);
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.run-feed li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 13px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--border-dark);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.run-feed li.done { color: var(--text); font-weight: 600; }
+.run-feed li.done::before { background: #1C7A45; }
+.run-feed li.now::before { background: var(--navy); box-shadow: 0 0 0 5px rgba(2, 62, 186, 0.16); }
+.run-feed time { font-variant-numeric: tabular-nums; font-weight: 400; }
+
+.run-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-dark);
+  font-size: 15px;
+}
+
+.run-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.run-tag {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.run-tag[data-s="1"] { background: var(--tone-amber); }
+.run-tag[data-s="2"] { background: var(--tone-sky); }
+.run-tag[data-s="3"] { background: var(--tone-mint); }
+
+.run-controls { display: flex; align-items: center; gap: 14px; padding: 2px 6px 4px; }
+.run-controls .btn { min-width: 104px; }
+.run-controls input[type="range"] { flex: 1; min-width: 0; height: 32px; accent-color: var(--navy); cursor: pointer; }
+.run-note { margin: 18px auto 0; max-width: 64ch; text-align: center; font-size: 14px; color: var(--text-4); }
+
+@media (min-width: 861px) {
+  .run-demo { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .run-panels { grid-template-rows: 1fr auto; }
+  .run-controls { grid-column: 1 / -1; }
+}
+
+/* ---------- Plan finder (pricing page) ---------- */
+
+.plan-finder {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.plan-finder label { display: block; font-weight: 600; font-size: 1.06rem; }
+.plan-finder output { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--navy); }
+.plan-finder input { display: block; width: 100%; height: 36px; accent-color: var(--navy); cursor: pointer; }
+.plan-finder p { margin: 2px 0 0; min-height: 1.6em; color: var(--text-3); }
+.plan-finder p strong { color: var(--text); }
+.price-card.is-match { box-shadow: 0 0 0 3px var(--navy), var(--shadow-lift); }
+
+/* ---------- Not-found page ---------- */
+
+.lost { padding: clamp(56px, 10vw, 120px) 0; text-align: center; }
+.lost p { max-width: 48ch; margin: 0 auto 28px; font-size: 1.15rem; color: var(--text-3); }
+.lost .hero-ctas { justify-content: center; }
+
+/* ---------- Small screens ---------- */
+
+.hero-center h1 .accent { display: inline-block; }
+.nowrap { white-space: nowrap; }
+
+@media (max-width: 899px) {
+  .quick-contact.is-tucked { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 699px) {
+  .announce-inner { flex-wrap: nowrap; }
+  .announce-inner > span:not(.announce-tag) { display: none; }
+  .blog-grid.resources > :nth-child(n+5) { display: none; }
+}
+
+@media (max-width: 479px) {
+  .plan-finder p { min-height: 3.2em; }
+  .topbar-inner { gap: 12px; }
+  .nav-actions .btn { padding: 11px 16px; }
+}
+
+@media (max-width: 399px) {
+  .support-method > div { min-width: 0; }
+  .support-method .sm-value { overflow-wrap: anywhere; }
+  .wordmark .maker { display: none; }
+  .wordmark .product { grid-row: span 2; }
+}
+
+/* Pricing: keep the plan cards close to the slider that highlights them */
+.billing-toggle:has(+ .plan-finder) { margin-bottom: 20px; }
+
+/* Phones: a shorter homepage. Guides become compact rows, extras sit two across. */
+@media (max-width: 580px) {
+  .core-visual { height: 300px; }
+  .more-list { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .more-item { padding: 20px 0; }
+  .blog-grid.resources { gap: 12px; }
+  .blog-grid.resources > :not(.featured) { flex-direction: row; align-items: stretch; }
+  .blog-grid.resources > :not(.featured) .blog-card-top { flex: 0 0 104px; height: auto; min-height: 112px; }
+  .blog-grid.resources > :not(.featured) .blog-card-top .icon-duo { display: none; }
+  .blog-grid.resources > :not(.featured) .blog-card-body { flex: 1; min-width: 0; padding: 14px 16px; }
+  .blog-grid.resources > :not(.featured) h3 { font-size: 1.05rem; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
